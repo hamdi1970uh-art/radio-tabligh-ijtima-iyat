@@ -244,7 +244,29 @@ footer {
     height: 46px;
     font-size: 21px;
   }
-goldShimmer
+
+.footer-watermark {
+  display: inline-block;
+  padding: 8px 10px 14px;
+  font-family: cursive;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: bold;
+  text-align: center;
+  animation: goldShimmer 2s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% {
+    color: #D4AF37;
+    text-shadow: 0 0 3px #D4AF37;
+  }
+  50% {
+    color: #FFFFFF;
+    text-shadow: 0 0 6px #FFF5B8, 0 0 15px #D4AF37;
+  }
+  }
+  
 </style>
 </head>
 
