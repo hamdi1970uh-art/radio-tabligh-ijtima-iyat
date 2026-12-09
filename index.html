@@ -235,13 +235,22 @@ footer {
       <input id="volume" type="range" min="0" max="1" step="0.01" value="0.75">
     </div>
 
-    <div class="watermark">@𝒊𝒕'𝒔𝑩𝑹'𝒔</div>
-  </section>
-
+    
   <div class="small">Radio Al-Fatah Temboro</div>
 </main>
 
-<footer>بَارَكَ اللهُ فِيْنَا جَمِيْعًا</footer>
+<footer class="footer-watermark">
+  @𝒊𝒕'𝒔𝑩𝑹'𝒔
+.footer-watermark {
+  padding: 8px 10px 14px;
+  color: #D4AF37;
+  font-family: cursive;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: bold;
+  text-align: center;
+  opacity: .85;
+}
 
 <audio id="radio" preload="none"
  src="https://radio.alfatahdakwahtemboro.com/live.mp3"
