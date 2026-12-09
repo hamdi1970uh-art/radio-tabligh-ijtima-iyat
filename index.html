@@ -37,14 +37,37 @@ body {
 
 header { padding-top: 16px; }
 
-.logo {
+.logo-wrap {
   width: 160px;
   height: 160px;
-  object-fit: contain;
-  border-radius: 50%;
-  border: 3px solid #D4AF37;
-  box-shadow: 0 0 16px #D4AF3766;
+  position: relative;
   margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-wrap .logo {
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-ring {
+  position: absolute;
+  inset: -9px;
+  border: 3px solid transparent;
+  border-top-color: #FFD700;
+  border-right-color: #D4AF37;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #D4AF37;
+  animation: goldSpin 4s linear infinite;
+}
+
+@keyframes goldSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 h1 {
@@ -232,7 +255,10 @@ footer {
 
 <body>
 <header>
+  <div class="logo-wrap">
   <img class="logo" src="logo.png" alt="Logo Al-Fatah">
+  <span class="logo-ring"></span>
+</div>
   <h1>RADIO TABLIGH IJTIMA'IYAT</h1>
   <div class="subtitle">PUSAT • AL-FATAH TEMBORO</div>
 </header>
