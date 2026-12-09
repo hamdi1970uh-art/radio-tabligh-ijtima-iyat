@@ -2,88 +2,206 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#063B2E">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Radio Tabligh">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="logo%20Al-Fatah.png">
-  <title>Radio Tabligh Ijtima'iyat Pusat</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #063B2E;
-      color: #D4AF37;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    header {
-      padding: 35px 18px 24px;
-    }
-    .logo {
-      width: 190px;
-      height: 190px;
-      object-fit: contain;
-      margin: 15px auto;
-    }
-    h1 {
-      font-size: 23px;
-      margin: 12px 0 5px;
-      letter-spacing: 1px;
-    }
-    .subtitle {
-      color: #E8D99B;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-    main {
-  
-  background: #063B2E;
-  color: #E8D99B;
-      border-radius: 25px 25px 0 0;
-      padding: 28px 12px;
-      min-height: 430px;
-    }
-    h2 {
-      font-size: 25px;
-      margin: 12px 0 24px;
-    }
-    .player {
-      width: 100%;
-      height: 440px;
-      border: 0;
-      border-radius: 12px;
-      background: #0B4A39;
-    }
-    footer {
-      padding: 25px 10px;
-      color: #D4AF37;
-      font-size: 14px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063B2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Radio Tabligh">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo.png">
+<title>Radio Tabligh Ijtima'iyat Pusat</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at top,#12604A,#063B2E 60%,#031C17);
+ color:#F8F4E8;font-family:Arial,sans-serif;
+ text-align:center;padding-bottom:25px
+}
+header{padding:35px 18px 20px}
+.logo{
+ width:165px;height:165px;object-fit:contain;
+ border-radius:50%;border:4px solid #D4AF37;
+ box-shadow:0 0 25px #D4AF3766
+}
+h1{color:#D4AF37;font-size:25px;margin:18px 0 6px}
+.subtitle{color:#E8D99B;font-size:13px;letter-spacing:2px}
+main{padding:12px 18px;max-width:520px;margin:auto}
+h2{font-size:21px;color:#F3D98B;margin:12px 0 20px}
+.player{
+ position:relative;padding:24px 18px 18px;
+ border:1px solid #D4AF3766;border-radius:27px;
+ background:linear-gradient(145deg,#15523F,#092D25);
+ box-shadow:0 15px 35px #0005
+}
+.status{
+ display:inline-block;border:1px solid #D4AF37;
+ border-radius:30px;padding:8px 17px;
+ color:#E8D99B;font-size:13px;margin-bottom:20px
+}
+.dot{display:inline-block;width:8px;height:8px;
+ background:#D4AF37;border-radius:50%;margin-right:7px}
+canvas{width:100%;height:105px;display:block}
+.play{
+ width:86px;height:86px;border-radius:50%;
+ border:4px solid #D4AF37;background:#F8F4E8;
+ color:#063B2E;font-size:30px;margin:14px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 22px #D4AF3766
+}
+.play:active{transform:scale(.96)}
+#message{font-size:14px;color:#E8D99B;min-height:22px}
+.volume{display:flex;align-items:center;gap:12px;margin:18px 0 8px}
+.volume label{font-size:13px;color:#E8D99B}
+input[type=range]{flex:1;accent-color:#D4AF37;min-width:0}
+.watermark{text-align:right;color:#D4AF37;
+ opacity:.7;font-size:11px;font-style:italic;margin-top:15px}
+footer{padding:20px;color:#D4AF37;font-size:17px}
+.small{font-size:11px;color:#CBBE8A;margin-top:8px}
+</style>
 </head>
+
 <body>
-  <header>
-    <img class="logo" src="logo.png" alt="Logo Al-Fatah">
-    <h1>RADIO TABLIGH IJTIMAIYAT</h1>
-    <div class="subtitle">PUSAT • AL-FATAH TEMBORO</div>
-  </header>
+<header>
+<img class="logo" src="logo.png" alt="Logo Al-Fatah">
+<h1>RADIO TABLIGH IJTIMA'IYAT</h1>
+<div class="subtitle">PUSAT • AL-FATAH TEMBORO</div>
+</header>
 
-  <main>
-    <h2>Radio Tabligh Pusat</h2>
-    <iframe
-      class="player"
-      src="https://radiotabligh.web.id:8443/"
-      allow="autoplay"
-      title="Pemutar Radio Tabligh">
-    </iframe>
-  </main>
+<main>
+<h2>Radio Tabligh Pusat</h2>
 
-  <footer>
-    بَارَكَ اللّٰهُ فِينَا جَمِيعًا
-  </footer>
+<section class="player">
+<div class="status"><span class="dot"></span>LIVE STREAMING</div>
+
+<canvas id="spectrum"></canvas>
+
+<button class="play" id="playButton" aria-label="Putar radio">▶</button>
+
+<div id="message">Tekan tombol untuk mendengarkan</div>
+
+<div class="volume">
+<label for="volume">Volume</label>
+<input id="volume" type="range" min="0" max="1" step="0.01" value="0.75">
+</div>
+
+<div class="watermark">@it'sBR's</div>
+</section>
+<div class="small">Radio Al-Fatah Temboro</div>
+</main>
+
+<footer>بَارَكَ اللهُ فِيْنَا جَمِيْعًا</footer>
+
+<audio id="radio" preload="none"
+ src="https://radio.alfatahdakwahtemboro.com/live.mp3"
+ crossorigin="anonymous"></audio>
+
+<script>
+const audio=document.getElementById("radio");
+const button=document.getElementById("playButton");
+const message=document.getElementById("message");
+const volume=document.getElementById("volume");
+const canvas=document.getElementById("spectrum");
+const ctx=canvas.getContext("2d");
+
+audio.volume=0.75;
+volume.addEventListener("input",()=>{
+ audio.volume=Number(volume.value);
+});
+
+let audioContext=null,analyser=null,source=null;
+let spectrumReady=false;
+
+function setupSpectrum(){
+ if(spectrumReady)return true;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return false;
+ try{
+  audioContext=new AudioContextClass();
+  analyser=audioContext.createAnalyser();
+  analyser.fftSize=128;
+  source=audioContext.createMediaElementSource(audio);
+  source.connect(analyser);
+  analyser.connect(audioContext.destination);
+  spectrumReady=true;
+  return true;
+ }catch(error){
+  console.warn("Spectrum tidak tersedia:",error);
+  return false;
+ }
+}
+
+function drawSpectrum(){
+ const width=canvas.clientWidth;
+ const height=canvas.clientHeight;
+ const dpr=window.devicePixelRatio||1;
+ if(canvas.width!==Math.floor(width*dpr)||
+    canvas.height!==Math.floor(height*dpr)){
+  canvas.width=Math.floor(width*dpr);
+  canvas.height=Math.floor(height*dpr);
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,width,height);
+
+ const count=32;
+ let data=null;
+ if(analyser&&audioContext&&audioContext.state==="running"){
+  data=new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(data);
+ }
+ const gap=4;
+ const barWidth=Math.max(2,(width-gap*(count-1))/count);
+ for(let i=0;i<count;i++){
+  let value=data?data[Math.floor(i*data.length/count)]/255:0;
+  let barHeight=data?Math.max(4,value*height*.88):3;
+  const x=i*(barWidth+gap);
+  const y=(height-barHeight)/2;
+  const gradient=ctx.createLinearGradient(0,y,0,y+barHeight);
+  gradient.addColorStop(0,"#35D6C0");
+  gradient.addColorStop(1,"#D4AF37");
+  ctx.fillStyle=gradient;
+  ctx.beginPath();
+  ctx.roundRect(x,y,barWidth,barHeight,barWidth/2);
+  ctx.fill();
+ }
+ requestAnimationFrame(drawSpectrum);
+}
+drawSpectrum();
+
+button.addEventListener("click",async()=>{
+ if(!audio.paused){
+  audio.pause();
+  return;
+ }
+ message.textContent="Menghubungkan siaran...";
+ try{
+  if(setupSpectrum()&&audioContext.state==="suspended"){
+   await audioContext.resume();
+  }
+  await audio.play();
+ }catch(error){
+  message.textContent="Siaran gagal diputar. Periksa koneksi.";
+  console.error(error);
+ }
+});
+
+audio.addEventListener("playing",()=>{
+ button.textContent="Ⅱ";
+ message.textContent="Anda sedang mendengarkan siaran langsung";
+});
+audio.addEventListener("pause",()=>{
+ button.textContent="▶";
+ if(audio.ended)message.textContent="Siaran selesai";
+ else message.textContent="Siaran dijeda";
+});
+audio.addEventListener("waiting",()=>{
+ message.textContent="Menghubungkan kembali...";
+});
+audio.addEventListener("error",()=>{
+ message.textContent="Siaran tidak dapat diakses saat ini";
+});
+</script>
 </body>
 </html>
