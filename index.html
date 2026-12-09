@@ -256,22 +256,26 @@ footer {
   footer { padding: 2px; }
 .footer-watermark {
   display: inline-block;
-  color: #D4AF37;
-  animation: goldGlow 1.8s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    #D4AF37 0%,
+    #FFF5B8 45%,
+    #FFFFFF 50%,
+    #FFF5B8 55%,
+    #D4AF37 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2.5s linear infinite;
 }
 
-@keyframes goldGlow {
-  0%, 100% {
-    color: #D4AF37;
-    text-shadow: 0 0 2px #D4AF37;
-  }
-  50% {
-    color: #FFF5B8;
-    text-shadow:
-      0 0 5px #FFF5B8,
-      0 0 12px #D4AF37,
-      0 0 18px #D4AF37;
-  }
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
 }
 </style>
 </head>
