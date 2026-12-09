@@ -362,9 +362,6 @@ button.addEventListener("click", async () => {
   message.textContent = "Menghubungkan siaran...";
 
   try {
-    if (setupSpectrum() && audioContext.state === "suspended") {
-      await audioContext.resume();
-    }
     await audio.play();
   } catch (error) {
     message.textContent = "Siaran gagal diputar. Periksa koneksi.";
