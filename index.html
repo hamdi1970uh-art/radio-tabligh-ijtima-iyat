@@ -281,24 +281,7 @@ let source = null;
 let spectrumReady = false;
 
 function setupSpectrum() {
-  if (spectrumReady) return true;
-
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) return false;
-
-  try {
-    audioContext = new AudioContextClass();
-    analyser = audioContext.createAnalyser();
-    analyser.fftSize = 128;
-    source = audioContext.createMediaElementSource(audio);
-    source.connect(analyser);
-    analyser.connect(audioContext.destination);
-    spectrumReady = true;
-    return true;
-  } catch (error) {
-    console.warn("Spectrum tidak tersedia:", error);
     return false;
-  }
 }
 
 function drawSpectrum() {
